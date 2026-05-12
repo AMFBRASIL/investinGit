@@ -1,0 +1,241 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@layer base {
+  :root {
+    /* Premium Dark Theme - Investin */
+    --background: 220 20% 6%;
+    --foreground: 40 20% 95%;
+
+    --card: 220 18% 10%;
+    --card-foreground: 40 20% 95%;
+
+    --popover: 220 18% 10%;
+    --popover-foreground: 40 20% 95%;
+
+    /* Deep Emerald Green - Primary */
+    --primary: 160 60% 22%;
+    --primary-foreground: 40 20% 95%;
+
+    /* Gold Accent */
+    --secondary: 43 74% 49%;
+    --secondary-foreground: 220 20% 6%;
+
+    --muted: 220 15% 18%;
+    --muted-foreground: 220 10% 55%;
+
+    --accent: 43 74% 49%;
+    --accent-foreground: 220 20% 6%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 40 20% 95%;
+
+    --border: 220 15% 18%;
+    --input: 220 15% 18%;
+    --ring: 160 60% 22%;
+
+    --radius: 0.75rem;
+
+    /* Custom tokens */
+    --success: 160 84% 39%;
+    --success-foreground: 40 20% 95%;
+    
+    --warning: 38 92% 50%;
+    --warning-foreground: 220 20% 6%;
+
+    --chart-green: 160 60% 40%;
+    --chart-gold: 43 74% 49%;
+    --chart-blue: 210 80% 55%;
+    --chart-purple: 280 60% 55%;
+
+    /* Gradients */
+    --gradient-gold: linear-gradient(135deg, hsl(43, 74%, 49%) 0%, hsl(35, 80%, 45%) 100%);
+    --gradient-emerald: linear-gradient(135deg, hsl(160, 60%, 22%) 0%, hsl(160, 50%, 30%) 100%);
+    --gradient-dark: linear-gradient(180deg, hsl(220, 20%, 6%) 0%, hsl(220, 18%, 10%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(220, 18%, 12%) 0%, hsl(220, 18%, 8%) 100%);
+    
+    /* Shadows */
+    --shadow-glow-gold: 0 0 40px hsla(43, 74%, 49%, 0.15);
+    --shadow-glow-green: 0 0 40px hsla(160, 60%, 22%, 0.2);
+    --shadow-card: 0 4px 24px hsla(0, 0%, 0%, 0.4);
+    --shadow-elevated: 0 8px 40px hsla(0, 0%, 0%, 0.5);
+
+    --sidebar-background: 220 18% 10%;
+    --sidebar-foreground: 40 20% 95%;
+    --sidebar-primary: 160 60% 22%;
+    --sidebar-primary-foreground: 40 20% 95%;
+    --sidebar-accent: 220 15% 18%;
+    --sidebar-accent-foreground: 40 20% 95%;
+    --sidebar-border: 220 15% 18%;
+    --sidebar-ring: 160 60% 22%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+@layer components {
+  .text-gradient-gold {
+    background: linear-gradient(135deg, hsl(43, 74%, 49%) 0%, hsl(35, 80%, 55%) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-emerald {
+    background: linear-gradient(135deg, hsl(160, 60%, 35%) 0%, hsl(160, 50%, 45%) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .card-premium {
+    background: linear-gradient(145deg, hsl(220, 18%, 12%) 0%, hsl(220, 18%, 8%) 100%);
+    border: 1px solid hsl(220, 15%, 18%);
+    box-shadow: 0 4px 24px hsla(0, 0%, 0%, 0.4);
+  }
+
+  .card-premium:hover {
+    border-color: hsl(43, 74%, 49%, 0.3);
+    box-shadow: 0 8px 40px hsla(0, 0%, 0%, 0.5), 0 0 40px hsla(43, 74%, 49%, 0.1);
+  }
+
+  .btn-gold {
+    background: linear-gradient(135deg, hsl(43, 74%, 49%) 0%, hsl(35, 80%, 45%) 100%);
+    color: hsl(220, 20%, 6%);
+    font-weight: 600;
+    transition: all 0.3s ease;
+  }
+
+  .btn-gold:hover {
+    box-shadow: 0 0 30px hsla(43, 74%, 49%, 0.4);
+    transform: translateY(-2px);
+  }
+
+  .btn-emerald {
+    background: linear-gradient(135deg, hsl(160, 60%, 22%) 0%, hsl(160, 50%, 30%) 100%);
+    color: hsl(40, 20%, 95%);
+    font-weight: 600;
+    transition: all 0.3s ease;
+  }
+
+  .btn-emerald:hover {
+    box-shadow: 0 0 30px hsla(160, 60%, 22%, 0.4);
+    transform: translateY(-2px);
+  }
+
+  .progress-gold {
+    background: linear-gradient(90deg, hsl(43, 74%, 49%) 0%, hsl(35, 80%, 55%) 100%);
+  }
+
+  .glow-gold {
+    box-shadow: 0 0 40px hsla(43, 74%, 49%, 0.15);
+  }
+
+  .glow-green {
+    box-shadow: 0 0 40px hsla(160, 60%, 22%, 0.2);
+  }
+
+  .stat-value {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    25% { transform: translateY(-8px) rotate(1deg); }
+    50% { transform: translateY(-15px) rotate(0deg); }
+    75% { transform: translateY(-8px) rotate(-1deg); }
+  }
+
+  .animate-pulse-slow {
+    animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .animate-shimmer {
+    background: linear-gradient(
+      90deg,
+      hsl(220, 18%, 10%) 0%,
+      hsl(220, 15%, 18%) 50%,
+      hsl(220, 18%, 10%) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  .animate-draw-line {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    animation: draw 2s ease-out forwards;
+  }
+
+  @keyframes draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  .animate-scale-in {
+    opacity: 0;
+    transform: scale(0);
+    animation: scaleIn 0.5s ease-out forwards;
+  }
+
+  @keyframes scaleIn {
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+
+  @keyframes glow {
+    from {
+      box-shadow: 0 0 20px hsla(43, 74%, 49%, 0.2);
+    }
+    to {
+      box-shadow: 0 0 40px hsla(43, 74%, 49%, 0.4);
+    }
+  }
+
+  /* Glassmorphism */
+  .glass {
+    background: linear-gradient(135deg, hsla(220, 18%, 12%, 0.8) 0%, hsla(220, 18%, 8%, 0.6) 100%);
+    backdrop-filter: blur(20px);
+    border: 1px solid hsla(220, 15%, 25%, 0.3);
+  }
+
+  .glass-gold {
+    background: linear-gradient(135deg, hsla(43, 74%, 49%, 0.1) 0%, hsla(43, 74%, 49%, 0.05) 100%);
+    backdrop-filter: blur(20px);
+    border: 1px solid hsla(43, 74%, 49%, 0.2);
+  }
+}
